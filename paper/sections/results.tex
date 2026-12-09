@@ -70,9 +70,8 @@ Nearest-neighbor samples remained close to
 stored profiles: median novelty, $1-\max_k\cos(\hat{\vxi},\hat{\mathbf{m}}_k)$, was $0.05$,
 and only $5\%$ of the synthetic patients exceeded the $0.2$ novelty cutoff.
 The kernel-density estimator had marginal error $1.9\%$ and mechanistic overlap $0.82$ (the fraction of pooled synthetic
-predicted-to-recorded TGA ratios within the real 5th--95th percentile range). \rthree{This estimator applied Scott's rule to the raw PCA coordinates with the full
-empirical covariance. Stochastic attention with equal weights is also a kernel-density
-estimate, but it used unit-normalized profiles and a kernel width set by the entropy
+predicted-to-recorded TGA ratios within the real 5th--95th percentile range). \rthree{The kernel-density estimator applied Scott's rule to the raw PCA coordinates with the full
+empirical covariance. Stochastic attention with equal weights is also a kernel-density estimate, but stochastic attention used unit-normalized profiles and a kernel width set by the entropy
 transition (\supptable{stab:kde-bandwidth}).} The two-component mixture and
 copula matched stochastic attention more closely in marginal error ($1.1\%$ and $1.3\%$
 versus $1.2\%$) and mechanistic overlap ($0.92$ and $0.93$ versus $0.90$). All profiles from
@@ -100,14 +99,11 @@ structured off-diagonal blocks reflecting cross-visit dependencies; for example,
 a patient's Visit~1 Factor~X level predicting their Visit~3 Factor~X level. We found
 that SA preserved this block structure, including the off-diagonal cross-visit
 correlations (Fig.~\ref{fig:cross-visit-corr}). \rthree{However, the MVN samples reproduced the
-real correlation matrix more closely than stochastic attention did. We measured this with the
-Frobenius distance, the square root of the summed squared differences between matching
+real correlation matrix more closely than stochastic attention did. We measured the agreement between correlation matrices with the Frobenius distance, the square root of the summed squared differences between matching
 correlations; lower values mean closer agreement. The distance to the real correlation matrix
 was $20.7$ for MVN and $38.7$ for stochastic attention
-(\suppfigure{sfig:cross-visit-corr-supp}). This result was expected, because the MVN samples
-were drawn from the sample covariance of the same $23$ patients. The larger distance for
-stochastic attention was consistent with its kernel width, because narrower kernels lowered its
-cross-visit correlation error (\supptable{stab:kde-bandwidth}).}
+(\suppfigure{sfig:cross-visit-corr-supp}). The smaller MVN distance was expected, because the MVN samples were drawn from the sample covariance of the $23$ real patients. The larger distance for
+stochastic attention was consistent with the wide kernel that the entropy transition chose, because narrower kernels lowered the cross-visit correlation error (\supptable{stab:kde-bandwidth}).}
 We note that Pearson correlation captures linear associations; Spearman rank
 correlations, used in the mechanistic validation, would additionally capture
 monotonic nonlinear dependencies.
@@ -115,14 +111,12 @@ monotonic nonlinear dependencies.
 \rthree{To see how much of the real covariance structure each generator kept, we examined the
 eigenvalue spectrum of the sample covariance matrix} (\suppfigure{sfig:eigenvalue-spectrum}).
 The real data had rank~22, reflecting the $K{=}23$ patient constraint. \rthree{Stochastic
-attention kept $18$ principal components, so its profiles had no variance beyond component~18.
+attention kept $18$ principal components, so the stochastic-attention profiles had no variance beyond component~18.
 The MVN profiles kept all $22$ nonzero eigenvalues of the real covariance. Beyond
-component~22, the MVN eigenvalues came only from the $10^{-6}$ added to each diagonal element
-of the MVN covariance, and together they held $0.3\%$ of the total variance. Visit-specific PCA
+component~22, the MVN eigenvalues came only from the $10^{-6}$ added to each diagonal element of the MVN covariance and held $0.3\%$ of the total variance. Visit-specific PCA
 projections compared the spread of the generated profiles with the spread of the real
 patients} (\rtwo{\suppfigure{sfig:pca-by-visit}}). \rthree{The MVN profiles spread more widely
-than profiles from stochastic attention, and their spread was closer to that of the real
-patients. Profiles from stochastic attention were more concentrated than the real patients.}
+than profiles from stochastic attention, and the MVN spread was closer to the spread of the real patients. Profiles from stochastic attention were more concentrated than the real patients.}
 
 \subsection{\rboth{Robustness to Sample Size, Dimensionality, and Nonlinearity}}
 
@@ -194,9 +188,8 @@ ratios.} For each TGA feature, $83$--$92\%$ of profiles had a
 predicted-to-recorded ratio within the real 5th--95th percentile range. Forty-one met this
 criterion for every feature and visit, and $24$ passed both checks. \rthree{To judge whether this pass
 rate for the strict mechanistic check ($41$ of $100$) was low, we applied the check to the $23$
-real profiles. The check compared the predicted-to-recorded ratio for each TGA feature at each
-visit with the real 5th--95th percentile range for that feature, and it failed a profile if any
-one ratio fell outside its range (Methods, Baseline and Validation Framework). Each range left
+real profiles. The strict mechanistic check compared the predicted-to-recorded ratio for each TGA feature at each
+visit with the real 5th--95th percentile range for that feature and failed a profile if any one ratio fell outside its range (Methods, Baseline and Validation Framework). Each range left
 out the most extreme real values, so most real profiles had at least one ratio outside: only
 $8$ of the $23$ real profiles ($35\%$) passed. The synthetic profiles therefore
 passed the strict mechanistic check at a rate similar to that of the real profiles. The drop

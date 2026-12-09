@@ -481,8 +481,7 @@ $216 \times 216$ sample covariance for real ($K{=}23$, rank~22), SA ($N{=}100$,
 rank~18), and MVN ($N{=}100$) populations. Dashed vertical lines mark the SA
 PCA truncation point (component~18) and the data rank limit (component~22).
 Beyond component~22 (green shaded region), the MVN eigenvalues come only from the
-$10^{-6}$ added to each diagonal element of the MVN covariance, and together they hold $0.3\%$
-of the total variance.}
+$10^{-6}$ added to each diagonal element of the MVN covariance and hold $0.3\%$ of the total variance.}
 \label{sfig:eigenvalue-spectrum}
 \end{figure}
 
@@ -562,8 +561,7 @@ and MVN panel (bottom) share identical axis ranges, so the relative dispersion
 of the two methods can be read against the same real data cloud. Top row:
 SA-generated patients (circles)
 cluster tightly around the real data cloud at all three visits. Bottom row:
-MVN-generated patients (diamonds) spread more widely than SA-generated patients, and
-their spread is closer to that of the real patients. Colors encode visit: blue
+MVN-generated patients (diamonds) spread more widely than SA-generated patients, and the MVN spread is closer to the spread of the real patients. Colors encode visit: blue
 (V1, not pregnant), green (V2, first trimester), orange (V3, third trimester).}
 \label{sfig:pca-by-visit}
 \end{figure}
@@ -667,7 +665,7 @@ Gaussian kernel-density estimate on the $23$ unit-normalized profiles, with kern
 $h=\beta^{-1/2}$. We asked whether the entropy transition chose the same kernel width as three
 standard bandwidth rules. The entropy transition gave $h=0.58$. The three rules gave narrower
 kernels: $0.29$ for leave-one-out likelihood, $0.21$ for Scott's rule, and $0.19$ for
-Silverman's rule (\supptable{stab:kde-bandwidth}). These widths corresponded to $\beta$ values
+Silverman's rule (\supptable{stab:kde-bandwidth}). The three rule-based widths corresponded to $\beta$ values
 $4.1$ to $9.0$ times $\beta^*$. Profiles drawn with the narrower kernels stayed closer to the
 stored profiles. Median novelty fell from $0.50$ to $0.21$--$0.34$, and the median distance to
 the closest real record fell from $13.9$ to $9.9$--$11.9$. Cross-visit correlation error fell
@@ -678,31 +676,26 @@ the highest cross-visit correlation error.
 
 The strict mechanistic check compared the predicted-to-recorded ratio for each TGA
 feature at each visit (the TGA value that the BZ2012 model
-predicted from the patient's coagulation-factor levels, divided by the patient's TGA value) with the real 5th--95th percentile range for that feature, and it failed
-a profile if any one ratio fell outside its range (main-text Methods, Baseline and Validation
+predicted from the patient's coagulation-factor levels, divided by the patient's TGA value) with the real 5th--95th percentile range for that feature and failed a profile if any one ratio fell outside its range (main-text Methods, Baseline and Validation
 Framework). Each range left out the most extreme real values, so a real profile failed the
-check if any of its ratios was among these extremes. To see what pass rate to expect, we
+check if any of the profile's ratios was among the excluded extremes. To see what pass rate to expect, we
 applied the check to the $23$ real profiles, using the ranges that were applied to the
 synthetic profiles. Only $8$ of the $23$ real profiles
 ($35\%$) passed. The synthetic profiles passed at a similar rate ($41$ of $100$). The fraction
-that passed both checks fell to $24$ of $100$ because of the biological check: every synthetic
-profile that failed it had a negative hormone value. Every real profile passed the biological
+that passed both checks fell to $24$ of $100$ because of the biological check: every synthetic profile that failed the biological check had a negative hormone value. Every real profile passed the biological
 check.
 
-Linear decoding allowed negative hormone values, so we compared two ways to prevent
-them (\supptable{stab:positivity}). The first way added a positivity penalty to the energy.
-With this penalty, the target distribution was no longer a Gaussian mixture. At every penalty
-strength $\lambda$, the six hormone values from Langevin sampling did not differ detectably
-from those from exact rejection sampling of the same target. As $\lambda$ increased, the number of profiles with a negative hormone value fell
+Linear decoding allowed negative hormone values, so we compared two ways to keep the hormone values positive (\supptable{stab:positivity}). The first way added a positivity penalty to the energy.
+With the positivity penalty, the target distribution was no longer a Gaussian mixture. At every penalty
+strength $\lambda$, the six hormone values from Langevin sampling did not differ detectably from the hormone values from exact rejection sampling of the same target. As $\lambda$ increased, the number of profiles with a negative hormone value fell
 from about $50$ at $\lambda=0$ to $4$--$6$ at $\lambda=100$. A hard constraint removed every
-negative hormone value and kept $51\%$ of exact draws. Rejection sampling was cheaper than Langevin
-sampling here. Rejection sampling kept $50$ to $100\%$ of the draws, while the number of
+negative hormone value and kept $51\%$ of exact draws. Rejection sampling was cheaper than Langevin sampling for the positivity penalty. Rejection sampling kept $50$ to $100\%$ of the draws, while the number of
 Langevin steps grew in proportion to $\lambda$. The penalty also changed the hormone
 distributions, and the median hormone error rose from about $5\%$ at $\lambda=0$ to $22$--$27\%$ at $\lambda=100$ and $30\%$ with the
 hard constraint. Median relative error across all features rose from $1.2$--$1.3\%$ to
 $2.4$--$2.5\%$.
 
-The second approach modeled the logarithm of each hormone value, so every decoded
+The second way modeled the logarithm of each hormone value, so every decoded
 hormone value was positive. With log-transformed hormones, all $100$ profiles passed the
 biological check, and $45$ also passed the strict mechanistic check. Median relative error was
 $1.4\%$, compared with $1.7\%$ without the transform. Median hormone error was $6.2\%$, compared
@@ -718,7 +711,7 @@ without the log scale. The penalty reduced the negative hormone values but raise
 \caption{\textbf{Kernel width from the entropy transition and from standard bandwidth
 rules.} With equal weights, the stochastic-attention distribution is an isotropic Gaussian
 kernel-density estimate on the unit-normalized PCA profiles with kernel width
-$h=\beta^{-1/2}$. Each row drew $100$ profiles directly from this distribution at
+$h=\beta^{-1/2}$. Each row drew $100$ profiles directly from the stochastic-attention distribution at
 $\beta=1/h^2$, with the seeds and decoding of the direct-sampler row of
 \supptable{stab:sampling-ladder}. The MRE column gives the median relative error of feature means.
 Cross-visit Frob.\ is the correlation error against the $23$ real profiles. Mech.\ overlap is
@@ -752,8 +745,7 @@ or progesterone value. Hormone MRE is the median relative error of the six hormo
 hormones at three visits). The two MRE columns are percentages. Frob.\ is the cross-visit
 correlation error, and Overlap is the mechanistic overlap. Both counts profiles that met the
 biological check and whose $15$ TGA ratios (five features at three visits) all fell within the
-real 5th--95th percentile ranges (main-text Methods). With these ranges, only $8$ of the $23$
-real profiles passed both checks. Penalty rows added the
+real 5th--95th percentile ranges (main-text Methods). With the same 5th--95th percentile ranges, only $8$ of the $23$ real profiles passed both checks. Penalty rows added the
 positivity penalty $\lambda C$ to the energy. Langevin and exact rows targeted the same distribution.
 Exact penalty rows used rejection from the stochastic-attention mixture, and Acc.\ is
 the fraction of draws kept. Two-sample

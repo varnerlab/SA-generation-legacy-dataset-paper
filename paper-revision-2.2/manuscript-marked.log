@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 10:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  9 DEC 2026 10:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -574,9 +574,9 @@ put line 245.
 
 [18])
 
-[19] (./sections/acknowledgments.tex)
+[19] (./sections/acknowledgments.tex
 
-[20] (./manuscript-marked.bbl
+[20]) (./manuscript-marked.bbl
 
 [21]
 
@@ -585,7 +585,7 @@ put line 245.
 [23] (./sections/floats.tex
 
 [24]
-<sections/figures/validate_bio_correlations.pdf, id=375, 1003.75pt x 853.1875pt
+<sections/figures/validate_bio_correlations.pdf, id=376, 1003.75pt x 853.1875pt
 >
 File: sections/figures/validate_bio_correlations.pdf Graphic file (type pdf)
 <use sections/figures/validate_bio_correlations.pdf>
@@ -595,7 +595,7 @@ n input line 78.
 
 
 [25 <./sections/figures/validate_bio_correlations.pdf>]
-<sections/figures/validate_pregnancy_progression.pdf, id=383, 1003.75pt x 602.2
+<sections/figures/validate_pregnancy_progression.pdf, id=384, 1003.75pt x 602.2
 5pt>
 File: sections/figures/validate_pregnancy_progression.pdf Graphic file (type pd
 f)
@@ -606,7 +606,7 @@ sed on input line 97.
 
 
 [26 <./sections/figures/validate_pregnancy_progression.pdf>]
-<sections/figures/validate_cross_visit_corr.pdf, id=389, 1405.25pt x 903.375pt>
+<sections/figures/validate_cross_visit_corr.pdf, id=390, 1405.25pt x 903.375pt>
 
 File: sections/figures/validate_cross_visit_corr.pdf Graphic file (type pdf)
 <use sections/figures/validate_cross_visit_corr.pdf>
@@ -616,7 +616,7 @@ n input line 111.
 
 
 [27 <./sections/figures/validate_cross_visit_corr.pdf>]
-<sections/figures/sim_phase_diagram.pdf, id=409, 1204.5pt x 501.875pt>
+<sections/figures/sim_phase_diagram.pdf, id=410, 1204.5pt x 501.875pt>
 File: sections/figures/sim_phase_diagram.pdf Graphic file (type pdf)
 <use sections/figures/sim_phase_diagram.pdf>
 Package pdftex.def Info: sections/figures/sim_phase_diagram.pdf  used on input 
@@ -625,7 +625,7 @@ line 134.
 
 
 [28 <./sections/figures/sim_phase_diagram.pdf>]
-<sections/figures/validate_conditioned_features_v2.pdf, id=417, 1806.75pt x 602
+<sections/figures/validate_conditioned_features_v2.pdf, id=418, 1806.75pt x 602
 .25pt>
 File: sections/figures/validate_conditioned_features_v2.pdf Graphic file (type 
 pdf)
@@ -636,7 +636,7 @@ Package pdftex.def Info: sections/figures/validate_conditioned_features_v2.pdf
 
 
 [29 <./sections/figures/validate_conditioned_features_v2.pdf>]
-<sections/figures/validate_mechanistic_combined_tf_only_v2.pdf, id=423, 2208.25
+<sections/figures/validate_mechanistic_combined_tf_only_v2.pdf, id=424, 2208.25
 pt x 903.375pt>
 File: sections/figures/validate_mechanistic_combined_tf_only_v2.pdf Graphic fil
 e (type pdf)
@@ -647,7 +647,7 @@ _v2.pdf  used on input line 181.
 
 
 [30 <./sections/figures/validate_mechanistic_combined_tf_only_v2.pdf>]
-<sections/figures/downstream_utility_scatter_v2.pdf, id=429, 2409.0pt x 602.25p
+<sections/figures/downstream_utility_scatter_v2.pdf, id=430, 2409.0pt x 602.25p
 t>
 File: sections/figures/downstream_utility_scatter_v2.pdf Graphic file (type pdf
 )
@@ -669,11 +669,11 @@ Package rerunfilecheck Info: File `manuscript-marked.out' has not changed.
 Here is how much of TeX's memory you used:
  14053 strings out of 473190
  223278 string characters out of 5715801
- 661992 words of memory out of 5000000
+ 662029 words of memory out of 5000000
  36987 multiletter control sequences out of 15000+600000
  572131 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 79i,9n,82p,1894b,712s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,9n,82p,1894b,704s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -694,10 +694,10 @@ xmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf
 -dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-
 dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on manuscript-marked.pdf (31 pages, 1466653 bytes).
+Output written on manuscript-marked.pdf (31 pages, 1466903 bytes).
 PDF statistics:
- 546 PDF objects out of 1000 (max. 8388607)
- 446 compressed objects within 5 object streams
+ 547 PDF objects out of 1000 (max. 8388607)
+ 447 compressed objects within 5 object streams
  109 named destinations out of 1000 (max. 500000)
  172 words of extra memory for PDF output out of 10000 (max. 10000000)
 
