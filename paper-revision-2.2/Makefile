@@ -9,7 +9,9 @@ RELATED_DIR = related-files
 RESPONSE_TEX = $(RELATED_DIR)/response-to-reviewers-round2.tex
 RESPONSE_PDF = $(RELATED_DIR)/response-to-reviewers-round2.pdf
 SUBMISSION_DIR = submission-files
-ARCHIVE = ../Varner-PDF-Upload-Bundle-v2.2.zip
+ARCHIVE = ../Varner-SNAPP-Upload-v2.2.zip
+LATEX_SOURCE_ZIP = ../Varner-LaTeX-Source-Clean-v2.2.zip
+INSTRUCTIONS = ../SUBMIT-v2.2.md
 
 .PHONY: all clean figures-upload response submission-files package latex-source
 
@@ -44,22 +46,38 @@ response:
 	cp $(RESPONSE_DIR)/response-to-reviewers-round2.tex $(RESPONSE_TEX)
 	cp $(RESPONSE_DIR)/response-to-reviewers-round2.pdf $(RESPONSE_PDF)
 
+# Stage every SNAPP upload in one folder. Each numbered folder is named after
+# the SNAPP section that takes its files, in upload order. SNAPP builds the
+# manuscript from the LaTeX source ZIP, so the clean PDF is not uploaded; it is
+# there to check the SNAPP proof against.
 submission-files:
-	mkdir -p $(SUBMISSION_DIR)/manuscript-file \
-	         $(SUBMISSION_DIR)/related-files \
-	         $(SUBMISSION_DIR)/supplementary-information \
-	         $(SUBMISSION_DIR)/figures \
-	         $(SUBMISSION_DIR)/rebuttal-letter
-	cp $(CLEAN).pdf $(SUBMISSION_DIR)/manuscript-file/
-	cp $(MARKED).pdf $(SUBMISSION_DIR)/related-files/
-	cp $(SUPP).pdf $(SUBMISSION_DIR)/supplementary-information/
-	cp figures-upload/Figure*.pdf $(SUBMISSION_DIR)/figures/
-	cp $(RESPONSE_PDF) $(SUBMISSION_DIR)/rebuttal-letter/
-	cp README.txt $(SUBMISSION_DIR)/related-files/
-	cp upload-checklist.md $(SUBMISSION_DIR)/
+	rm -rf $(SUBMISSION_DIR)
+	mkdir -p $(SUBMISSION_DIR)/1-MANUSCRIPT-FILE \
+	         $(SUBMISSION_DIR)/2-RELATED-FILES \
+	         $(SUBMISSION_DIR)/3-SUPPLEMENTARY-INFORMATION \
+	         $(SUBMISSION_DIR)/4-FIGURES \
+	         $(SUBMISSION_DIR)/5-REBUTTAL-LETTER \
+	         $(SUBMISSION_DIR)/clean-pdf-for-proof-check
+	cp $(MARKED).pdf $(SUBMISSION_DIR)/2-RELATED-FILES/
+	cp README.txt $(SUBMISSION_DIR)/2-RELATED-FILES/
+	cp $(SUPP).pdf $(SUBMISSION_DIR)/3-SUPPLEMENTARY-INFORMATION/
+	cp figures-upload/Figure*.pdf $(SUBMISSION_DIR)/4-FIGURES/
+	cp $(RESPONSE_PDF) $(SUBMISSION_DIR)/5-REBUTTAL-LETTER/
+	cp $(CLEAN).pdf $(SUBMISSION_DIR)/clean-pdf-for-proof-check/
+	cp abstract.txt $(SUBMISSION_DIR)/
+	cp $(INSTRUCTIONS) $(SUBMISSION_DIR)/
 
-package: all
-	zip -rq -FS $(ARCHIVE) $(SUBMISSION_DIR)
+# Build the LaTeX source ZIP, put it in the MANUSCRIPT FILE folder, copy the
+# README and the three PDFs to the repository root, and zip the whole folder
+# into one archive that holds every upload.
+package: latex-source
+	cp $(LATEX_SOURCE_ZIP) $(SUBMISSION_DIR)/1-MANUSCRIPT-FILE/
+	cp README.txt ../README.txt
+	cp $(CLEAN).pdf ../Varner-Manuscript-Clean-v2.2.pdf
+	cp $(MARKED).pdf ../Varner-Manuscript-Marked-v2.2.pdf
+	cp $(SUPP).pdf ../Varner-Supplementary-Information-v2.2.pdf
+	rm -f $(ARCHIVE)
+	zip -rq $(ARCHIVE) $(SUBMISSION_DIR) -x '*.DS_Store'
 
 latex-source: all
 	python3 scripts/build_latex_source_zip.py

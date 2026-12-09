@@ -3,7 +3,7 @@
 **Manuscript:** Validated Synthetic Patient Generation for Small Longitudinal Cohorts: Coagulation Dynamics Across Pregnancy\
 **Journal:** npj Systems Biology and Applications\
 **Decision:** Minor revision\
-**Date:** 18 November 2026
+**Date:** 9 December 2026
 
 ---
 
