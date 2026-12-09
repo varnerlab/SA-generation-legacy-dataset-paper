@@ -49,3 +49,8 @@ arxiv/*.aux
 arxiv/*.log
 arxiv/*.blg
 arxiv/*.out
+peer-review-feedback/*.aux
+peer-review-feedback/*.log
+peer-review-feedback/*.fls
+peer-review-feedback/*.fdb_latexmk
+peer-review-feedback/*.xdv
