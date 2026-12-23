@@ -28,8 +28,7 @@ LocalPreferences.toml
 JuliaLocalPreferences.toml
 .venv/
 
-# Python venv and large files
-.venv/
+# Large Julia data files and Python caches
 *.jld2
 __pycache__/
 *.pyc
@@ -58,3 +57,8 @@ paper-revision-2.3/*.aux
 paper-revision-2.3/*.blg
 paper-revision-2.3/*.log
 paper-revision-2.3/*.out
+
+# Temporary PDF builds and private review copies
+/tmp/pdfs/
+/output/pdf/Abstract-comparison.pdf
+/output/pdf/Varner-v2.2-final-review.pdf
