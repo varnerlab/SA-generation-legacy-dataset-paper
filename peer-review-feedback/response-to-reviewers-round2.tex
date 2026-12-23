@@ -7,7 +7,7 @@
   letterpaper,
 ]{article}
 \usepackage{xcolor}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[margin=0.62in]{geometry}
 \usepackage{amsmath,amssymb}
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
@@ -70,7 +70,6 @@
 \date{}
 
 \begin{document}
-
 \section{Response to Reviewers, Round
 2}\label{response-to-reviewers-round-2}
 
@@ -78,35 +77,59 @@
 Longitudinal Cohorts: Coagulation Dynamics Across Pregnancy\\
 \textbf{Journal:} npj Systems Biology and Applications\\
 \textbf{Decision:} Minor revision\\
-\textbf{Date:} 9 December 2026
+\textbf{Date:} 23 December 2026
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Note on this document}\label{note-on-this-document}
+\subsection{Changes in this revision}\label{changes-in-this-revision}
 
-Each reviewer comment is quoted, and our response and the manuscript locations that changed follow the quoted comment. Text added or changed in
-this round is green in the marked manuscript. Text added in the first
-round is now black.
+We thank the reviewers for their comments. We quote each comment below
+and identify where we revised the manuscript. Green text in the marked
+manuscript shows changes made in this round. The supplement is unmarked.
+The new bandwidth and positivity analyses appear in Supplementary Tables
+17 and 18.
 
-All new supplementary material is in one new section of the
-Supplementary Information, ``Supplementary Bandwidth and Plausibility
-Results'' (pages 14--17). The new section contains the new results and Supplementary Tables 17 and 18. No other part of the supplement changed.
-The supplement is supplied without color.
+\textbf{Which patients entered the comparisons.} During our final
+checks, we found that some comparisons used all 90 available visits from
+35 patients, although the text described the 23 patients with complete
+records. We repeated the longitudinal comparisons using only the 69
+visits of those 23 patients. The synthetic profiles and overall median
+relative error (1.24\%) were unchanged. We updated Table 2, Figures 1, 2
+and 5, Supplementary Table 10 and Supplementary Figures 3, 4 and 8. We
+corrected assay units in Figures 2 and 5 and clarified that shading in
+Figure 2 shows standard deviations.
 
-We also corrected the Data Availability statement, which now says that the de-identified real patient data are in the public project repository.
+The subgroup means retained their order for seven of eight assays. With
+the corrected reference, 21 of 24 assay--subgroup pairs met the
+descriptive 90\% threshold, compared with 20 previously. We now specify
+that the subsampling unit was a visit and that visits from one patient
+were related. We retained all 90 visits for the single-visit deep
+generative models and for the reference means and standard deviations in
+the biological screen. We removed the longitudinal reference rows from
+Supplementary Table 6 because the two analyses used different samples
+and units.
 
-While preparing this revision, we found an error in the description of
-the multivariate-normal baseline. The Methods said that the multivariate-normal baseline used Ledoit--Wolf shrinkage. The baseline used the sample covariance with \(10^{-6}\) added to each diagonal element so that the covariance matrix could be sampled. The multivariate-normal samples reproduced
-the real correlation matrix more closely than stochastic attention did
-(Frobenius distance \(20.7\) versus \(38.7\), shown in the panel titles
-of Supplementary Figure 1). We corrected every passage in the Methods, Results, Discussion, and figure legends that said the baseline used Ledoit--Wolf shrinkage or that stochastic attention reproduced the real correlations more closely than the baseline did. No previously
-reported number changed.
+\textbf{Gaussian baseline.} We previously described the multivariate
+normal baseline as using Ledoit--Wolf shrinkage. It used the sample
+covariance with \(10^{-6}\) added to each diagonal element. The Gaussian
+baseline reproduced the observed correlations more closely than
+stochastic attention did (Frobenius distances of \(20.7\) and \(38.7\),
+respectively). The median relative errors of the means were \(1.42\%\)
+and \(1.24\%\), respectively. We corrected the text, Figure 3 legend and
+Supplementary Figure 2.
 
-We also corrected several citations in the Introduction, Methods, and
-Discussion, and corrected author names and issue numbers in the
-reference list.
+\textbf{Mechanistic calibration.} We distinguished the fixed constants
+used for the consistency check from the two separate fits for the
+downstream comparison. Visits 2 and 3 were excluded from those fits but
+informed generation. We now describe the comparison as an evaluation at
+later visits of the same patients. We corrected the optimization details
+and the summary of rank correlations in the Results, Methods, Figure 7,
+Supplementary Tables 4 and 12 and Supplementary Figures 6 and 7.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+We clarified the calibration comparison in the abstract, corrected the Data Availability statement and
+updated citations and reference details. We clarified the units of
+analysis in Supplementary Tables 1 and 9 and corrected the ranges for
+the principal component and sampler comparisons.
 
 \section{Reviewer 1}\label{reviewer-1}
 
@@ -116,19 +139,14 @@ The authors have answered all my questions and the manuscript is now
 suitable for publication.
 \end{quote}
 
-We thank Reviewer 1 for the careful reading in both rounds. Reviewer 1's comments improved the privacy analysis, the robustness tests, and the description
-of the method.
+We thank Reviewer 1 for helping us clarify the method, privacy analysis
+and robustness tests.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
+\newpage
 \section{Reviewer 3}\label{reviewer-3}
 
-We thank Reviewer 3 for the careful reading and for the three remaining
-comments.
-
-\subsubsection{R3.1: Advantage over a Gaussian mixture, and the relation
-to kernel-density
-estimation}\label{r3.1-advantage-over-a-gaussian-mixture-and-the-relation-to-kernel-density-estimation}
+\subsubsection{R3.1. Gaussian mixtures and kernel-density
+estimation}\label{r3.1.-gaussian-mixtures-and-kernel-density-estimation}
 
 \begin{quote}
 The revised results show that simpler approaches, particularly the
@@ -140,65 +158,47 @@ between stochastic attention and conventional Gaussian kernel-density
 estimation deserves further discussion.
 \end{quote}
 
-\emph{We agree that the fitted Gaussian mixture and the copula performed as well as or better than stochastic attention on several metrics. The manuscript does not claim that stochastic attention outperformed the Gaussian mixture or the copula.} Stochastic attention differs from the Gaussian mixture and the copula in how the distribution is built. The stored profiles define the stochastic-attention distribution directly, with no fitting step. Each stored profile is the
-center of one mixture component, and every component has the same
-isotropic variance. The inverse temperature \(\beta\) is the only parameter of the stochastic-attention distribution, and we chose \(\beta\) from the attention-entropy transition
-without held-out data. The fitted two-component mixture instead
-estimated two component means, two diagonal variance vectors, and the
-mixing weights from the \(23\) profiles. The energy of stochastic
-attention can also take added terms, and the same Langevin sampler
-applies. We tested one added term, a positivity penalty. The last paragraph of our response to R3.1 and our response to R3.3 give the results.
+\emph{We agree that the fitted Gaussian mixture and copula matched or
+exceeded stochastic attention on several measures.} The practical
+advantage here was that we could change the probability of sampling a
+clinical subgroup without refitting a model. Each stored profile defined
+a component center. For unit-normalized profiles, the multiplicity
+weights set the component probabilities and the inverse temperature set
+the common variance. The fitted two-component model estimated two means,
+two diagonal covariance matrices and the mixture weights. Neither
+approach added information about the three patients with polycystic
+ovary syndrome.
 
-The relation to kernel-density estimation is exact. With equal
-multiplicity weights, the stochastic-attention distribution is an
-isotropic Gaussian kernel-density estimate on the \(23\) unit-normalized
-profiles, with kernel width \(h=\beta^{-1/2}\). With unequal weights,
-the distribution is a weighted kernel-density estimate, which is the
-form we used for conditional generation. Stochastic attention differs
-from conventional kernel-density estimation in two ways. First, stochastic attention places the kernels on unit-normalized profiles and draws each profile's
-magnitude separately. Second, stochastic attention sets the kernel width from the entropy
-transition instead of a bandwidth rule.
+With equal weights, the distribution is exactly a Gaussian
+kernel-density estimate on the unit-normalized profiles, with kernel
+width \(h=\beta^{-1/2}\). Unequal weights give a weighted kernel-density
+estimate. We sampled the magnitude separately. The kernel-density
+baseline in our earlier comparison used the unnormalized principal
+component coordinates and their full empirical covariance.
 
-To test the choice of kernel width, we asked whether the entropy transition
-chose the same kernel width as three standard bandwidth rules on the
-same profiles (new Supplement section, Supplementary Table 17). The
-entropy transition gave \(h=0.58\). Leave-one-out likelihood gave
-\(0.29\), Scott's rule gave \(0.21\), and Silverman's rule gave
-\(0.19\). The three rule-based widths corresponded to \(\beta\) values
-\(4.1\) to \(9.0\) times \(\beta^*\). Profiles drawn with the three rule-based widths stayed closer to the stored profiles. Median novelty fell from
-\(0.50\) to \(0.21\)--\(0.34\), and the median distance to the closest
-real record fell from \(13.9\) to \(9.9\)--\(11.9\). Cross-visit
-correlation error fell from \(0.60\) to \(0.43\)--\(0.50\), and median
-relative error rose from \(1.7\%\) to \(2.1\)--\(2.2\%\). Mechanistic
-overlap was \(0.91\)--\(0.92\) for every width. Of the four widths, the
-entropy transition gave the widest kernel, the most novel profiles, and
-the lowest marginal error, but the highest cross-visit correlation
-error. The kernel-density baseline in the first-round comparison was a
-different estimator. The first-round baseline applied Scott's rule to the raw PCA coordinates with the full empirical covariance. The revised Results now describe how the first-round baseline was built.
+To isolate the choice of width, we applied three bandwidth rules to the
+same normalized profiles. The entropy transition gave \(h=0.58\),
+compared with \(0.29\) for leave-one-out likelihood, \(0.21\) for
+Scott's rule and \(0.19\) for Silverman's rule. The narrower kernels
+reduced median novelty from \(0.50\) to \(0.21\)--\(0.34\) and reduced
+cross-visit correlation error from \(0.60\) to \(0.43\)--\(0.50\).
+Median relative error of the means rose from \(1.7\%\) to
+\(2.1\)--\(2.2\%\). Mechanistic overlap remained between \(0.91\) and
+\(0.92\). The entropy transition gave the lowest marginal error and the
+highest correlation error.
 
-With no added terms in the energy, the target is the Gaussian mixture.
-We used the Gaussian-mixture target in the first round to check the Langevin sampler
-against exact draws. An added term \(\lambda C\) changes the target, and
-the same Langevin sampler applies. A convex quadratic term keeps the
-target a Gaussian mixture. The positivity penalty we tested (R3.3) is not quadratic, and with the positivity penalty the target is no longer a Gaussian mixture.
-At every penalty strength \(\lambda\), the hormone values from Langevin
-sampling did not differ detectably from the hormone values from exact rejection sampling of the same target. Rejection sampling was cheaper for the positivity penalty. Rejection sampling kept \(50\) to \(100\%\) of the draws, while
-the number of Langevin steps grew in proportion to \(\lambda\).
+The energy formulation also let us add a penalty for negative hormone
+values. The resulting target was no longer a Gaussian mixture. We
+compared Langevin sampling with exact rejection sampling from this
+target in the analysis described under R3.3.
 
-\textbf{Changes:} Methods, ``Multiplicity-Weighted Stochastic
-Attention'' (one sentence stating the kernel-density form and the kernel
-width); Methods, ``Baseline and Validation Framework'' (new paragraph
-describing the bandwidth comparison); Results, ``Marginal Plausibility''
-(two sentences on how the kernel-density baseline differed from the
-kernel-density form of stochastic attention); Discussion (three
-sentences added to the paragraph on the PCA representation and the
-generator); new Supplement section ``Supplementary Bandwidth and
-Plausibility Results,'' first paragraph and Supplementary Table 17.
+\textbf{Manuscript changes.} We revised the Methods on multiplicity
+weighting and baseline comparisons, the Marginal Plausibility results
+and the Discussion of generator choice. Supplementary Table 17 gives the
+bandwidth comparison.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\subsubsection{R3.2: Membership-inference AUC and sharing synthetic
-data}\label{r3.2-membership-inference-auc-and-sharing-synthetic-data}
+\subsubsection{R3.2. Membership inference and sharing synthetic
+data}\label{r3.2.-membership-inference-and-sharing-synthetic-data}
 
 \begin{quote}
 The membership-inference analysis reports an AUC of approximately 0.97,
@@ -207,38 +207,27 @@ implications for sharing synthetic patient data and distinguish
 exploratory computational applications from privacy-preserving release.
 \end{quote}
 
-\emph{We agree. An AUC of \(0.97\) means that the synthetic cohort does
-not protect membership. Stochastic attention, as used in this study, is not a
-privacy-preserving release method.} Someone who already holds a
-candidate de-identified profile can usually tell whether the candidate profile was stored in the memory matrix. The revised Discussion now states directly that the synthetic cohort does not protect membership. Synthetic cohorts generated with stochastic attention can
-support exploratory work, such as hypothesis generation and mechanistic
-modeling. A cohort generated from restricted data should be shared under the same terms as the restricted data. Releasing synthetic data from sensitive
-cohorts would require a formal privacy method, such as differential
-privacy, which we did not test.
+\emph{The synthetic cohorts disclosed information about membership.}
+Across 40 splits, the mean area under the receiver operating
+characteristic curve was \(0.97\) for Langevin sampling and \(0.98\) for
+direct sampling. A person who already held a de-identified profile could
+often distinguish whether that profile had been stored. We did not test
+whether someone could identify a participant or reconstruct an unknown
+record.
 
-The membership signal came from the target distribution, not from the
-numerical sampler. Direct samples from the exact mixture gave a mean AUC
-of \(0.98\). In the first round, we also varied the inverse temperature
-over a \(40\)-fold range. Lower inverse temperatures widened the
-kernels, but the median distance from synthetic profiles to the closest
-real record plateaued near \(14.3\). The \(14.3\) plateau stayed below \(15.9\), the median distance from each real patient to its nearest
-other real patient. Lowering the inverse temperature is not a formal
-privacy method.
+The de-identified source records for this study are public. For
+restricted source data, we recommend applying the same sharing
+restrictions to the synthetic profiles. The method can support
+exploratory modeling but provides no formal privacy guarantee. We did
+not test differential privacy.
 
-In this study, the de-identified source data are public in the project
-repository, together with the list of the \(23\) patients used to build
-the memory matrix. Because the source data are public, the synthetic cohorts
-reveal nothing about the participants that the repository does not
-already show.
+\textbf{Manuscript changes.} We revised the limitations paragraph of the
+Discussion and the Data Availability statement. Supplementary Tables 15
+and 16 report the membership results.
 
-\textbf{Changes:} Discussion (four sentences added to the limitations
-paragraph, after the sentences on what the membership-inference test
-showed); Data Availability (corrected).
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\subsubsection{R3.3: Biological plausibility and
-positivity}\label{r3.3-biological-plausibility-and-positivity}
+\newpage
+\subsubsection{R3.3. Biological plausibility and
+positivity}\label{r3.3.-biological-plausibility-and-positivity}
 
 \begin{quote}
 Only 54\% of the generated profiles satisfy the biological plausibility
@@ -248,82 +237,57 @@ whether positivity-preserving transformations or constrained
 reconstruction are necessary for future applications.
 \end{quote}
 
-\emph{We agree that the \(54\%\) and \(24\%\) pass rates are a limitation, and the revised Discussion now states both rates. Future applications that use hormone values
-need a step that keeps the hormone values positive. Of the two remedies the
-reviewer named, the log transform worked better in our tests.} The results for both remedies are in paragraphs 2--4 of the new Supplement section and in
-Supplementary Table 18.
+\emph{We agree that the 54\% and 24\% pass rates limit how these
+profiles can be used.} We now specify the scope of the screen, report
+the overlap between the two checks and compare two ways to prevent
+negative hormone values.
 
-The \(24\%\) combines two checks, and the two checks fail for different
-reasons. The strict mechanistic check rejects most real patients as
-well. The strict mechanistic check compares the predicted-to-recorded ratio for each TGA
-feature at each visit (the TGA value that the BZ2012 coagulation model
-predicted from the patient's coagulation-factor levels, divided by the
-patient's TGA value) with the real 5th to 95th percentile range for that
-feature, and the check fails a profile if any one ratio falls outside its
-range. Each range leaves out the most extreme real values, so most real
-profiles have at least one ratio outside. With the ranges that were
-applied to the synthetic profiles, only \(8\) of the \(23\) real
-profiles (\(35\%\)) passed, compared with \(41\) of \(100\) synthetic
-profiles. The synthetic profiles therefore passed the strict mechanistic
-check at about the real-patient rate.
+\textbf{Scope of the biological screen.} We checked 14 of 72 assays for
+negative values and 11 of those 14 for extreme values. All 46 profiles
+that failed had a negative estradiol or progesterone value. We also
+checked all 72 assays separately. Of the 100 synthetic profiles, 91 had
+at least one negative value, including 45 of the 54 that passed the
+biological screen and 19 of the 24 that passed both checks. A passing
+result therefore gives no assurance of positivity for the other assays.
 
-The drop from \(41\) to \(24\) came from the biological check. Every
-profile that failed the biological check had a negative estradiol or
-progesterone value. Linear decoding can return negative values, and the
-hormone values lie closer to zero, relative to their spread across
-patients, than the coagulation factor values do. The Results, the
-Discussion, and the Supplement now explain the strict check and give the
-real-patient rate, and the Methods give the details of the ranges.
+\textbf{Overlap between checks.} The strict mechanistic check required
+all 15 predicted-to-recorded thrombin generation ratios to lie within
+the real 5th--95th percentile ranges for their respective features. This
+criterion excluded some real observations by construction. Eight of the
+23 real patients and 41 of the 100 synthetic profiles passed. Among the
+41 synthetic profiles, 17 failed the biological screen. Among the 54
+that passed the biological screen, 30 failed the mechanistic check.
 
-We first tested constrained reconstruction. We added a positivity
-penalty \(\lambda C\) to the energy. The penalty \(C\) sums the squared
-negative parts of the six decoded hormone values, each divided by its
-real-cohort standard deviation. We sampled with Langevin dynamics at
-\(\lambda=0\), \(1\), \(10\), and \(100\), and compared each run with
-exact rejection sampling from the same target. The Langevin and exact
-samples did not differ detectably at any \(\lambda\). Two-sample
-Kolmogorov-Smirnov tests on the six hormone values, with \(1{,}000\)
-draws per sampler, gave \(p\ge0.002\) for all \(24\) comparisons, above
-the Bonferroni threshold of \(0.0004\). As \(\lambda\) increased, the
-number of profiles with a negative hormone value fell from about \(50\)
-at \(\lambda=0\) to \(4\)--\(6\) at \(\lambda=100\). A hard constraint
-removed every negative hormone value and kept \(51\%\) of exact draws.
-The penalty also distorted the hormone distributions, and the median
-hormone error rose from about \(5\%\) at \(\lambda=0\) to
-\(22\)--\(27\%\) at \(\lambda=100\) and \(30\%\) with the hard
-constraint. The median relative error across all features rose from
-\(1.2\)--\(1.3\%\) to \(2.4\)--\(2.5\%\).
+\textbf{Penalty for negative values.} We added a penalty to the energy
+for negative estradiol and progesterone values at each of the three
+visits. At the highest finite penalty, 4 to 6 profiles per 100 still had
+a negative hormone value, compared with about 50 without the penalty.
+The median relative error of the six hormone means rose from about 5\%
+to 22--27\%. A hard constraint removed all negative hormone values but
+raised this error to 30\%. At each penalty strength, we compared
+Langevin and exact rejection sampling using 1,000 draws per sampler.
+None of the 24 comparisons detected a difference at the Bonferroni
+threshold of \(0.0004\).
 
-We then tested a positivity-preserving transform. We replaced the six
-hormone values with their logarithms before standardization and PCA, and
-exponentiated the decoded hormone values. All \(100\) profiles passed
-the biological check, and \(45\) also passed the strict mechanistic
-check. With the exact sampler and no transform, \(48\) profiles
-passed the biological check and \(20\) passed both checks. Median
-relative error was \(1.4\%\), compared with \(1.7\%\) without the
-transform. Median hormone error was \(6.2\%\), compared with \(6.4\%\).
-Cross-visit correlation error was \(0.58\), compared with \(0.60\), and
-mechanistic overlap was \(0.90\), compared with \(0.91\).
-Log-transforming all \(72\) assays also removed the negative values and
-gave a median relative error of \(1.3\%\), but mechanistic overlap fell
-to \(0.88\).
+\textbf{Log transformation.} We also replaced estradiol and progesterone
+with their logarithms before standardization and principal component
+analysis, then exponentiated the decoded hormone values. For a matched
+comparison, we used direct sampling for both cohorts. Without
+transformation, 48 of 100 profiles passed the biological screen and 20
+passed both checks. With the transform, all 100 passed the biological
+screen and 45 passed both. Median hormone error changed from 6.4\% to
+6.2\%, overall median relative error from 1.68\% to 1.41\%, cross-visit
+correlation error from 0.60 to 0.58 and mechanistic overlap from 0.91 to
+0.90.
 
-The log transform of the hormones removed the negative hormone values,
-and the other measures stayed close to their values without the
-transform. The penalty reduced the negative hormone values but raised
-the hormone error. The reported synthetic cohort and its results are
-unchanged. The Supplement reports the log representation, and the Discussion recommends the log representation for future applications.
+We favor the log transform for applications that require positive
+hormone values. It guarantees positivity only for the transformed
+variables. Transforming all 72 assays gave a median relative error of
+1.28\% and mechanistic overlap of 0.88. The original synthetic cohort
+remains the basis of the main analysis.
 
-\textbf{Changes:} Methods, ``Baseline and Validation Framework'' (two
-new paragraphs describing the real-patient check, the positivity
-penalty, and the log representations); Results, ``Interpolation and
-Extrapolation'' (replaced the first-round sentence on positive-variable
-transformations with an explanation of the strict check, the
-real-patient pass rate, and the log-transform result); Discussion (new
-sentences in the paragraph on the linear representation, stating the
-\(54/100\) and \(24/100\) rates, the real-patient rate, both remedies,
-and the recommendation); new Supplement section ``Supplementary
-Bandwidth and Plausibility Results,'' paragraphs 2--4 and Supplementary
-Table 18.
-
+\textbf{Manuscript changes.} The Methods now list the screened assays
+and define both checks. The Interpolation and Extrapolation results and
+the Discussion give the pass rates and limitations. Supplementary Tables
+14 and 18 report the broader check and the positivity comparisons.
 \end{document}

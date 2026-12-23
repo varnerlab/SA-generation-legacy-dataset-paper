@@ -7,6 +7,13 @@
 
 ---
 
+## Current revision
+
+This letter records the first round of review. The [second-round response](response-to-reviewers-round2.md)
+documents the revised comparisons using 23 complete records, the scope of the biological screen
+and the distinction between the two calibration procedures. The second-round results supersede
+the corresponding values in this letter.
+
 ## Note on this document
 
 Each reviewer comment is reproduced below. The comments are paraphrased, but all key points are retained. Each comment is followed by our response and the location of the corresponding manuscript change. Added or revised manuscript text is color-coded by reviewer:

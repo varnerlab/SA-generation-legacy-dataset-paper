@@ -49,20 +49,21 @@ Total & 18 & 5 & 23 \\
 
 \begin{table}[p]
 \centering
-\caption{Per-visit mean relative error (MRE) between real and SA-generated synthetic
-patients for representative coagulation features, computed as
-$|\bar{x}_{\text{synth}} - \bar{x}_{\text{real}}| / |\bar{x}_{\text{real}}|$.}
+\caption{\textbf{Relative errors of the feature means by visit.}
+Each entry compares $100$ synthetic profiles with the same $23$ patients at a given
+visit. We report $100|\bar{x}_{\mathrm{synth}}-\bar{x}_{\mathrm{real}}|/
+|\bar{x}_{\mathrm{real}}|$ as a percentage.}
 \label{tab:summary}
 \begin{tabular}{lccc}
 \toprule
 Feature & Visit 1 & Visit 2 & Visit 3 \\
 \midrule
-Factor II (\%) & 0.018 & 0.017 & 0.007 \\
-Factor VIII (\%) & 0.018 & 0.008 & 0.005 \\
-AT (\%) & 0.025 & 0.001 & 0.008 \\
-Fibrinogen (mg/dL) & 0.005 & 0.009 & $<$0.001 \\
-TF Peak (nM) & 0.025 & 0.002 & 0.017 \\
-TF ETP (nM$\cdot$min) & 0.013 & 0.008 & 0.023 \\
+Factor II & 0.46\% & 0.24\% & 0.08\% \\
+Factor VIII & 3.60\% & 0.56\% & 0.65\% \\
+Antithrombin & 1.02\% & 0.44\% & 0.56\% \\
+Fibrinogen & 0.82\% & 0.89\% & 1.60\% \\
+TF peak & 2.03\% & 0.30\% & 1.12\% \\
+TF ETP & 1.80\% & 1.22\% & 1.93\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -76,17 +77,13 @@ TF ETP (nM$\cdot$min) & 0.013 & 0.008 & 0.023 \\
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{validate_bio_correlations.pdf}
-\caption{\textbf{Physiological correlations.}
-Scatter plots of coagulation factor levels versus thrombin generation parameters
-across all three visits. Filled markers are real patients; open markers are
-SA-generated synthetic patients. Colors encode visit: blue (V1/baseline),
-green (V2/first trimester), orange (V3/third trimester). Real and synthetic
-patients occupy the same joint regions across all four pairwise relationships. AT
-inversely correlates with TF-initiated peak thrombin (top left), FVIII
-positively correlates with peak (top right), and both FII (bottom left) and AT
-(bottom right) show the expected relationships with ETP. The visit-dependent
-shift in these relationships, reflecting the pregnancy-driven increase in
-procoagulant factors, is also preserved in the synthetic cohort.}
+\caption{\textbf{Coagulation factors and thrombin generation.}
+Filled circles show the $69$ visits from $23$ real patients. Open circles show the
+$300$ visits from $100$ synthetic profiles. Blue, green and orange indicate baseline,
+first trimester and third trimester, respectively. The upper panels show peak thrombin
+after TF initiation and the lower panels show endogenous thrombin potential (ETP).
+When visits were pooled, antithrombin was inversely associated with both measures.
+The direction of association within individual visits varied.}
 \label{fig:bio-correlations}
 \end{figure}
 
@@ -95,12 +92,12 @@ procoagulant factors, is also preserved in the synthetic cohort.}
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{validate_pregnancy_progression.pdf}
-\caption{\textbf{Pregnancy-related longitudinal trajectories.}
-Mean $\pm$ standard deviation bands for six key coagulation features across
-visits (BL = baseline, 1st = first trimester, 3rd = third trimester) for real
-(blue) and SA-generated synthetic (orange) patients. The characteristic
-pregnancy-driven increases in fibrinogen, Factor~VIII, and vWF are captured, as
-are the stable-to-declining patterns in Factor~II and AT.}
+\caption{\textbf{Coagulation measurements across pregnancy.}
+Points show means for the same $23$ patients (blue circles) and $100$ synthetic profiles
+(orange diamonds) before pregnancy (V1) and in the first (V2) and third (V3) trimesters.
+Shading spans one standard deviation above and below each mean. Fibrinogen, Factors~VII,
+VIII and~II, and von Willebrand factor (vWF) increased in both cohorts. Antithrombin (AT)
+declined and then partially recovered.}
 \label{fig:pregnancy-progression}
 \end{figure}
 
@@ -153,24 +150,16 @@ same full $23$-patient reference; the star represented generation using all $23$
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{validate_conditioned_features_v2.pdf}
-\caption{\textbf{Condition-specific feature preservation.} Grouped bar charts
-comparing real (dark bars) and SA-generated synthetic (light bars) patient
-means ($\pm$ SD error bars) for eight coagulation features, shown separately
-for each clinical subgroup: Uncomplicated ($n{=}18$, left, blue), PCOS ($n{=}3$,
-center, orange), and Developed~PE ($n{=}5$, right, red). Each bar is the mean of
-that assay pooled across all three visits (V1--V3); factor activities (FVIII,
-vWF, FIX, FV, $\alpha_2$-AP, FVII, plasminogen) are expressed as \% of normal
-pooled reference plasma, and fibrinogen (Fbgn) in mg/dL. Gray percentages
-indicate the mean relative error (MRE). Green
-annotations show a descriptive bootstrap Mann--Whitney diagnostic: the fraction
-of 1,000 bootstrap replicates (synthetic subsampled to $n_{\text{real}}$) in
-which $p > 0.05$, meaning that this test detected no difference at the available
-sample size. This is not an equivalence test.
-Features achieving $\geq$90\% are shown in green; $<$90\% in red. Across all
-24 feature--condition pairs, 20 (83\%) had no difference detected in
-$\geq$90\% of replicates (median: 98.6\%). The four pairs below this
-threshold were FIX and plasminogen in the PCOS and Developed~PE subgroups,
-where small subgroup sizes and large inter-patient variability reduced test power.}
+\caption{\textbf{Subgroup means across three visits.}
+Dark bars show real visits and light bars show $300$ visits from $100$ synthetic profiles
+per subgroup. Error bars show one standard deviation. Fibrinogen (Fbgn) is in mg/dL.
+Units for vWF, $\alpha_2$-antiplasmin and plasminogen (Plgn) are $\mu$g/mL.
+Factors~VIII, IX, V and VII are percentages of reference plasma. The first row below each panel
+gives the relative error of the mean (MRE). The second gives the percentage of $1{,}000$
+subsamples with Mann--Whitney $p>0.05$. We sampled synthetic visits without replacement
+to match the real visit count in each panel. Red values fell below $90\%$ and green
+values reached that threshold ($21$ of $24$ pairs). These descriptive comparisons
+cannot establish equivalence.}
 \label{fig:conditioned-features}
 \end{figure}
 
@@ -181,13 +170,11 @@ where small subgroup sizes and large inter-patient variability reduced test powe
 \includegraphics[width=\textwidth]{validate_mechanistic_combined_tf_only_v2.pdf}
 \caption{\textbf{Mechanistic validation (TF-only).} Top row: BZ2012
 ODE-predicted TGA values (vertical axis) versus dataset TGA values (horizontal
-axis) for five thrombin generation parameters. The dataset values are the TGA
-measurements from each patient's record, present for both real and synthetic
-patients. The ODE-predicted values are computed by running each patient's
+axis) for five thrombin generation parameters. Recorded values are measurements for real patients and generated
+values for synthetic profiles. The ODE-predicted values are computed by running each patient's
 coagulation factor levels through the 58-species BZ2012 model. The dashed line
 indicates where the ODE model would perfectly reproduce the dataset value
-($y{=}x$); systematic deviations from this line (e.g., lagtime underprediction)
-reflect ODE model bias, not synthetic data failure. Filled markers are real
+($y{=}x$). The model underestimated lag time in both cohorts. Filled markers are real
 patients, open markers are SA-generated synthetic patients, colored by visit:
 blue (V1/baseline, training set), green (V2/first trimester), orange (V3/third
 trimester). Real and synthetic patients occupy the same cloud with the same
@@ -205,15 +192,12 @@ synthetic ratio distributions.}
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{downstream_utility_scatter_v2.pdf}
-\caption{\textbf{Downstream utility: synthetic and real calibrations on held-out real
-profiles.} Each panel compares
-the BZ2012 ODE predictions for one TGA feature when the model is calibrated on
-real V1 patients (horizontal axis) versus synthetic V1 patients (vertical
-axis), evaluated on the same held-out real V2 and V3 patients. Points near the
-$y{=}x$ line indicate similar predictions from the two calibrations.
-Green: V2 (first trimester); orange: V3 (third trimester). The synth-calibrated
-model had slightly lower median relative error on all five features (overall
-synthetic-to-real error ratio $0.94$). Both calibrations used 11 random restarts; all starts
-converged.}
+\caption{\textbf{Thrombin generation at later visits of the same patients.}
+For each TGA feature, the axes show BZ2012 predictions after calibration on real
+Visit~1 profiles (horizontal) or synthetic Visit~1 profiles (vertical). Each point pairs two predictions for a real visit. Green marks Visit~2
+and orange marks Visit~3. The diagonal denotes agreement between predictions. Both fits
+excluded the later visits, which contributed to the generation of the synthetic profiles.
+The ratio of median errors relative to measured TGA values was $0.94$ for synthetic
+versus real calibration.}
 \label{fig:downstream-utility}
 \end{figure}

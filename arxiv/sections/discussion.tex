@@ -3,18 +3,18 @@
 
 This study asked whether a geometry-based method could generate synthetic profiles from a
 very small longitudinal cohort while preserving statistical and modeled biological
-relationships. Median feature MRE was 1.2\%, which the MVN baseline also achieved.
-Stochastic attention also kept the block structure of the cross-visit correlations,
-although the MVN baseline reproduced the real correlation matrix more closely. Conditioned generation preserved the subgroup patterns represented by
-three PCOS and five Developed~PE patients. Finally, a separately specified,
+relationships. The median relative error across the $216$ feature means was $1.24\%$
+for stochastic attention and $1.42\%$ for the MVN baseline. The MVN baseline reproduced
+the real correlation matrix more closely. Conditioned generation preserved the order
+of subgroup means for seven of eight assays, although the PCOS and Developed~PE groups
+included only three and five patients, respectively. Finally, a separately specified,
 generator-blind coagulation model calibrated on the same cohort placed real and synthetic
-profiles in the same factor-to-thrombin-generation envelope. Cloud overlap was 83--92\%, and
+profiles in the same factor-to-thrombin-generation envelope. Under TF alone, cloud overlap was $83$--$92\%$, and
 the Kolmogorov--Smirnov tests did not detect differences under these conditions ($p>0.35$ for
-all five TGA features). A model calibrated on synthetic profiles predicted held-out real TGA
-measurements as well as one calibrated on real profiles. Direct sampling from the same target
-distribution reproduced the Langevin sampler's fidelity and membership-inference results.
-Together, these findings provide proof of concept for using synthetic profiles in the modeling
-tasks tested here with very small longitudinal cohorts.
+all five TGA features). Direct sampling from the same
+target distribution reproduced the Langevin sampler's fidelity and membership-inference
+results. Together, these findings provide proof of concept for using synthetic profiles
+in the modeling tasks tested here with very small longitudinal cohorts.
 
 Dense simulations from very small longitudinal datasets could support maternal health
 research. Rare pregnancy complications such as PCOS and preeclampsia are difficult to study
@@ -50,7 +50,7 @@ showed gradual changes in generation quality across $\beta/\beta^* \in [0.1, 3.0
 (\supptable{stab:beta-sweep}).
 Similarly, varying the PCA variance retention threshold from 85\% to 99\%
 ($d_{\text{PCA}} = 13$ to 21) had minimal impact on generation quality. Median MRE
-remained between 1.2\% and 1.8\% across all thresholds (\supptable{stab:pca-sensitivity}),
+ranged from $0.98\%$ to $1.72\%$ across all thresholds (\supptable{stab:pca-sensitivity}),
 so the 95\% threshold was not a critical design choice. Together, these sensitivity
 analyses showed that performance was not tied to a narrow choice of inverse temperature or
 PCA threshold within the ranges tested.
@@ -87,23 +87,23 @@ weights for conditional generation. This was a regime comparison, not a head-to-
 The mechanistic analysis addressed a different validation question: whether a model of the
 underlying biology processed real and synthetic profiles similarly. We processed both groups
 with the same separately specified model, which was blind to the generator but
-calibrated on the real cohort. A model calibrated on synthetic profiles also
-predicted held-out real TGA measurements as well as one calibrated on real profiles (error
-ratio $0.94$, with 11 random restarts). The same comparison can be used wherever a validated
+calibrated on the real cohort. In the separate calibration comparison, the ratio of median
+errors after calibration on synthetic versus real baseline profiles was $0.94$ at
+later visits of the same patients. These later visits contributed to the generation
+of the synthetic profiles. The comparison therefore cannot establish how well
+the model would predict thrombin generation in new patients. The same comparison can be used wherever a validated
 mechanistic model exists, including pharmacokinetic~\citep{MouldUpton2013},
 physiological~\citep{Chase2011}, tumor-growth~\citep{Ribba2012}, and
 metabolic~\citep{Yizhak2015,Shan2018} models. The relevant test is whether the model places
 real and synthetic profiles in the same predicted envelope.
 
 The subgroup analysis focused on average differences between groups, but it did not
-show whether the conditioned cohorts preserved clinically important extremes. In the
-descriptive bootstrap Mann--Whitney diagnostic, the test detected no difference in fewer
-than 90\% of replicates for four of the 24 feature--condition pairs: FIX and plasminogen in
-the PCOS and Developed~PE groups. For these pairs, the relative differences between the real
-and synthetic subgroup means were 9--15\%, and values varied widely among the real patients.
-This diagnostic had limited power and was not an equivalence test. The lower fractions could
-therefore reflect shifts in the means, a loss of extreme values, or simply the small samples.
-Truncating the PCA representation and drawing profile magnitudes from only $23$ observed
+show whether the conditioned cohorts preserved clinically important extremes. Three of the $24$ assay--subgroup pairs fell below the
+$90\%$ threshold in the subsampling analysis. The synthetic mean for
+$\alpha_2$-antiplasmin in PCOS was $22.3\%$ higher than the real mean. In Developed~PE,
+the synthetic means for Factors~VIII and~IX were $16.0\%$ and $13.8\%$ lower.
+The repeated comparisons could not distinguish a shift in the mean from a loss of
+extreme values. Truncating the PCA representation and drawing profile magnitudes from only $23$ observed
 values could also make the generated extremes too narrow. If so, a synthetic cohort could
 not show how often severe states occur or how severe they become. Profiles outside the real cohort's
 convex hull did not show that the true extremes were reproduced, and the primary mechanistic
@@ -130,17 +130,25 @@ better follow curved or branching patterns, but it would add choices about fitti
 and converting the generated values back to patient measurements. Those choices are
 difficult to make from $23$ patients. The linear representation was practical for this
 cohort, but the results did not show that clinical trajectories are generally linear.
-Linear decoding also allowed negative hormone values. Only $54$ of $100$ profiles
-passed the biological check, and every failing profile had a negative estradiol or
-progesterone value. Twenty-four profiles passed both the biological check and the strict
-mechanistic check. The low combined pass rate did not come mainly from the strict mechanistic check, which failed a profile if any one of the profile's predicted-to-recorded TGA ratios fell outside the real 5th--95th percentile range. Only $8$ of the $23$ real profiles passed the strict mechanistic check, compared with $41$ of $100$
-synthetic profiles. A positivity penalty in the energy reduced the number of
-profiles with a negative hormone value to $4$--$6$ of $100$, but the median hormone error rose
-from about $5\%$ to $22$--$27\%$. With the positivity penalty, the target was no longer a Gaussian mixture, and the hormone values from Langevin sampling did not differ detectably from the hormone values from exact rejection sampling. Rejection sampling was cheaper for the positivity penalty. Rejection sampling kept about half of the draws, while the number of Langevin steps grew
-in proportion to the penalty strength. Modeling the hormones on a log scale removed every
-negative hormone value and kept marginal error, correlation error, and mechanistic overlap close to
-their values without the log scale (\supptable{stab:positivity}). Future applications that use
-hormone values should model the hormone values on a log scale.
+
+Only $24$ of $100$ synthetic profiles passed both plausibility checks. Of the
+$41$ that passed the strict mechanistic check, $17$ failed the biological screen because
+of negative hormone values. Of the $54$ that passed the biological screen, $30$ failed
+the strict mechanistic check. The latter required all $15$ ratios to fall within
+the real reference ranges, a criterion that only $8$ of $23$ real patients met.
+Even among the $24$ synthetic profiles that passed both checks, $19$ contained a
+negative value in an assay outside the screen. A passing profile therefore requires
+further checks before use in a model that depends on those assays.
+
+We compared two ways to prevent negative hormone values
+(\supptable{stab:positivity}). At the highest finite penalty, $4$--$6$ of $100$
+profiles still had a negative hormone value, and the median error of the hormone
+means rose from about $5\%$ to $22$--$27\%$. Modeling estradiol and progesterone
+on a log scale guaranteed positive values for both hormones and kept the error
+near $6\%$ in the direct-sampling comparison. For applications that require positive
+hormone values, these results favor the log transform. Other assays with physical
+bounds need their own checks.
+
 Cohort size also affects computational cost. The reported Langevin sampler required
 work proportional to $TKd$ for each profile, where $T$ was the number of Langevin steps,
 $K$ was the number of stored profiles, and $d$ was the dimension of each profile in the
@@ -176,7 +184,7 @@ stored from held-out profiles, but it did not identify a participant or reconstr
 unknown record.
 Synthetic cohorts generated with stochastic attention can support exploratory work,
 such as hypothesis generation and mechanistic modeling. Stochastic attention does not provide
-privacy-preserving data release. A cohort generated from restricted data should be shared
+privacy-preserving data release. We did not assess other forms of disclosure. A cohort generated from restricted data should be shared
 under the same terms as the restricted data. Releasing synthetic data from sensitive cohorts
 would require a formal privacy method, such as differential privacy, which
 we did not test. Finally, we did not test clinical outcomes. Thus, the results

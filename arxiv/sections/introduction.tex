@@ -49,13 +49,12 @@ generation~\citep{Gonzales2023,Kuhnel2024}. A further motivation was to support 
 development of deep learning models. However, existing methods face
 limitations in the small-cohort longitudinal setting. When $n < p$, the sample covariance of a fitted
 multivariate normal (MVN) distribution is singular~\citep{Ledoit2004}.
-The multivariate-normal model also assumes Gaussian marginals and linear correlations and
-cannot amplify a specific subpopulation while preserving
-its signatures. More expressive models such as generative adversarial networks (GANs) and
+A single unconditional Gaussian model has no weights for individual patients that
+can be adjusted to increase the frequency of a subgroup. More expressive models such as generative adversarial networks (GANs) and
 variational autoencoders (VAEs)~\citep{Goodfellow2014,Kingma2014,Xu2019CTGAN}, including recent longitudinal
 extensions~\citep{Kuhnel2024}, require substantially larger training sets, and GANs are
-prone to mode collapse at small $n$~\citep{DeMitri2025} (we confirm this empirically for Conditional Tabular GAN (CTGAN) at
-$n{=}23$ in this work). A generative method is needed that can operate
+prone to mode collapse at small $n$~\citep{DeMitri2025}.
+We evaluated Conditional Tabular GAN (CTGAN) on individual visits from $35$ patients. A generative method is needed that can operate
 directly on the geometry of a small dataset without estimating a full
 covariance model.
 
@@ -98,9 +97,9 @@ covariance structure, condition-specific signatures of rare clinical
 subgroups, and the biological consistency obtained when the profiles were processed by
 a separately specified, generator-blind ordinary differential equation (ODE) model
 of the coagulation cascade that was calibrated on the same real
-cohort~\citep{BrummelZiedins2012}. As a downstream-utility test, we
-asked whether a mechanistic model calibrated entirely on synthetic patients
-could predict held-out real-patient TGA measurements. As a proof of concept, the
+cohort~\citep{BrummelZiedins2012}. We also asked whether calibration on synthetic baseline profiles
+and calibration on real baseline profiles gave similar prediction errors at later visits
+of the same patients. As a proof of concept, the
 results show that SA recovered the statistical structure of this cohort and matched its
 mechanistic plausibility under the tests used here. Generalization to other clinical cohorts
 remains to be tested.

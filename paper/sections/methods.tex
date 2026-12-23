@@ -29,10 +29,12 @@ calcium chloride, and incubated for 3~minutes at 37$^{\circ}$C. The reaction was
 initiated by adding the plasma mixture to ROTEM cups containing tissue factor at a
 17:1 ratio; the final concentration of TF in the reaction was 5~pM.
 
-The dataset contained 153 total records across approximately 50 subjects. After
-removing columns with $>30\%$ missing values and retaining only subjects with
-complete data across all three visits, we obtained $K=23$ complete longitudinal
-profiles across $n=72$ assay measurements per visit.
+\rthree{The dataset contained $153$ records from approximately $50$ participants.
+After excluding columns with more than $30\%$ missing values and cleaning the data,
+we had $90$ visits from $35$ patients with $72$ assays per visit. Of these patients,
+$23$ had all three visits. We used their $69$ visits for longitudinal generation and
+comparison. We used all $90$ visits to train and assess the single-visit deep generative
+models and to estimate the means and standard deviations for the biological screen.}
 The 72 assay measurements spanned five categories: (i)~hormones (estradiol,
 progesterone), (ii)~coagulation factors and inhibitors (Factors~II, V, VII, VIII,
 IX, X, XI, XII; antithrombin (AT), protein~C (PC), tissue factor pathway inhibitor (TFPI),
@@ -135,8 +137,9 @@ sampling procedures. These used the original initialization near a stored patter
 initialization on the unit sphere, pooled samples from multiple chains after burn-in and
 thinning, and Metropolis-adjusted sampling. As a separate check, we also drew directly from
 the exact stochastic-attention mixture in Eq.~\eqref{eq:exact_mixture}, without using a Markov
-chain. The fidelity and
-membership-inference results were similar across all four procedures and the direct draws.
+chain. \rthree{The five procedures gave similar results for the fidelity measures.
+We assessed membership inference for the original procedure, Metropolis-adjusted
+sampling and direct draws. All three gave similar discrimination between stored and withheld profiles.}
 This agreement indicated that the original implementation reproduced the evaluated behavior
 of the sampling distribution at $\beta^*$
 (\suppfigure{sfig:sampling-ladder}).}
@@ -295,8 +298,12 @@ normal scores, estimated their correlation matrix with $10^{-6}\mathbf{I}$ added
 factorization, and mapped sampled scores back through the empirical marginal quantiles. All
 samples were passed through the same inverse-PCA and destandardization pipeline and evaluated
 with the same marginal, cross-visit, mechanistic, and novelty calculations.}
-We then evaluated both SA and MVN synthetic patients through four progressively stringent
-validation levels.
+
+\rthree{For the separate CTGAN and TVAE analyses, we trained each model on rows containing
+the visit number and the $72$ assay values. We evaluated summary statistics across visits
+because these models generated individual rows without linking visits to patients.
+We used all four validation levels for stochastic attention and compared the two longitudinal generators on marginal and joint measures.}
+
 \textbf{Level~1 (Marginal Plausibility)} tested whether individual feature
 distributions matched, using per-feature means, standard deviations, and known
 physiological relationships. \textbf{Level~2 (Joint Structure)} tested whether the
@@ -305,7 +312,20 @@ matrices, eigenvalue spectra, and PCA projections between real, SA, and MVN
 populations. \textbf{Level~3 (Conditional Structure)} tested whether rare subgroups
 could be amplified while preserving condition-specific signatures, by generating
 cohorts of 100 patients each from the Uncomplicated ($n{=}18$), PCOS ($n{=}3$), and
-Developed~PE ($n{=}5$) subgroups using multiplicity-weighted sampling. \textbf{Level~4 (Mechanistic
+Developed~PE ($n{=}5$) subgroups using multiplicity-weighted sampling.
+
+\rthree{For each subgroup, we pooled the three visits from each patient. For each of
+eight assays, we held the real visits fixed and drew a subsample without replacement
+from the $300$ synthetic visits. We matched the number of real visits in the group
+($54$ for Uncomplicated, $9$ for PCOS and $15$ for Developed~PE). We repeated this
+procedure $1{,}000$ times and recorded the fraction of two-sided Mann--Whitney tests
+with $p>0.05$. We used the $90\%$ threshold only to summarize these fractions. We
+made no adjustment for multiple testing because the comparisons were descriptive.
+For the two-dimensional plots of individual visits, we standardized the $72$ assays
+using the $69$ real visits and projected all visits onto the first two principal
+components of those real visits.}
+
+\textbf{Level~4 (Mechanistic
 Consistency)} tested whether synthetic patients produced biologically plausible
 outputs under \rboth{a separately specified, generator-blind mechanistic model calibrated
 on the same real cohort}. We used the Hockin--Mann BZ2012
@@ -316,6 +336,17 @@ on all real and synthetic patients under two conditions (TF-only and TF+TM) and
 compared predicted-versus-measured thrombin generation features. The primary metric
 was cloud overlap: the fraction of synthetic predicted/measured ratios falling
 within the 5th--95th percentile range of real ratios.
+\rthree{We used the same five calibrated constants for every profile
+(\supptable{stab:ode-calibration}).}
+
+\rthree{For the separate downstream comparison, we refit those five constants to
+Visit~1 data under TF alone, once using real profiles and once using synthetic
+profiles. We minimized the mean squared relative error across five TGA features and
+all baseline profiles using bounded Nelder--Mead optimization. Each log scale factor
+was bounded by $\pm\log(100)$ relative to its literature value. For each fit, we
+started once at the literature values and ten times at random points drawn uniformly
+within the log bounds. We retained the solution with the lowest objective and compared
+predictions with real measurements at Visits~2 and~3 of the same $23$ patients.}
 
 \rone{For the membership-inference analysis, we drew $40$ random partitions of the $23$ real
 profiles. For each partition, we repeated the preprocessing using $15$ profiles, constructed
@@ -343,16 +374,21 @@ the other $22$ profiles. For each rule, we set $\beta=h^{-2}$ and drew $100$ pro
 from Eq.~\eqref{eq:exact_mixture}. We compared the rule-based profiles with $100$ profiles drawn directly from Eq.~\eqref{eq:exact_mixture} at $\beta^*$. Only the kernel width differed between the four cohorts. The
 kernel-density baseline in the $18$-dimensional PCA space was a different estimator. The kernel-density baseline applied Scott's rule to the raw PCA coordinates with the full empirical covariance.}
 
-\rthree{To learn how often real patients passed the strict mechanistic check, we applied the strict mechanistic check to each of the $23$ real patients. For each patient and visit, the BZ2012 model used the patient's
-coagulation-factor levels to predict five TGA features, and we divided each predicted value by
-the patient's TGA value for that feature. Each patient therefore had $15$ predicted-to-recorded
-ratios (five features at three visits). For each feature, the range ran from the 5th to the
-95th percentile of the real ratios, pooled over the $23$ patients and the three visits. A
-patient passed only if all $15$ ratios fell inside their ranges. Real and synthetic patients
-were checked against the same ranges.}
+\rthree{The biological screen required nonnegative values at every visit for $14$
+assays. These were Factors~II, V, VII, VIII, IX and~X, antithrombin, protein~C,
+fibrinogen, estradiol, progesterone, and TF-initiated peak thrombin, lag time and ETP.
+For all except estradiol, progesterone and lag time, we also required each value to lie
+within five standard deviations of the assay mean across the $90$ real visits. We
+separately counted profiles with any negative value across all $72$ assays. This
+additional count did not change the screen.}
 
-\rthree{Linear decoding can return negative values. Every synthetic profile that failed the
-biological check had a negative estradiol or progesterone value. We tested two ways to keep
+\rthree{The strict mechanistic check used the five TF-only predicted-to-recorded
+ratios at each of three visits. For each feature, we calculated the 5th and 95th
+percentiles of the $69$ real ratios pooled across visits. A profile passed only if
+all $15$ ratios fell within their feature-specific ranges. We applied the same
+ranges to real and synthetic profiles.}
+
+\rthree{Linear decoding can return negative values. We tested two ways to keep
 the decoded hormone values positive. The first way added a penalty $\lambda C(\vxi)$ to
 the energy, where $\lambda\ge0$ set the strength of the penalty. The penalty $C$ summed the
 squared negative parts of the six decoded hormone values (estradiol and progesterone at three
