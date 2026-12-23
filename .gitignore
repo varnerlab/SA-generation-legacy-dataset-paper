@@ -54,3 +54,7 @@ peer-review-feedback/*.log
 peer-review-feedback/*.fls
 peer-review-feedback/*.fdb_latexmk
 peer-review-feedback/*.xdv
+paper-revision-2.3/*.aux
+paper-revision-2.3/*.blg
+paper-revision-2.3/*.log
+paper-revision-2.3/*.out
