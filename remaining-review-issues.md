@@ -1,5 +1,9 @@
 # Reviewer-Response Closure Audit
 
+> This audit records the July 2026 review. For the corrected subgroup analysis
+> in revision 2.3, see the [results for patients with all three visits](code/data/complete_visit_subgroups.csv)
+> and the [second-round response](peer-review-feedback/response-to-reviewers-round2.md).
+
 Audit date: 2026-07-28  
 Closure verification: 2026-07-28  
 Status: **Complete**

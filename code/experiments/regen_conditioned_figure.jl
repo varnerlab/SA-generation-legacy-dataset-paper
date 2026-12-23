@@ -1,3 +1,7 @@
+# Historical analysis using all available visits through revision 2.2.
+# For Figure 5 in revision 2.3, run complete_visit_comparisons.jl followed by
+# plot_complete_visits.py as described in the repository README.
+
 # Standalone script: condition-specific feature comparison — grouped bar chart
 # with a descriptive bootstrap Mann-Whitney non-detection diagnostic
 # (subsample synth to match n_real). This is not an equivalence test.
